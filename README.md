@@ -31,7 +31,7 @@ Une base de données bien structurée permet au club de :
 - **`Paiement`** : montant, date, mode de paiement, statut de la transaction.
 - **`Instructeur`** : nom, prénom, spécialté, taux horaire et date d'embauche.
 - **`Activite`** : discipline offerte (nom, description, niveau et capacité maximale).
-- **`ScEance`** : créneau planifié d'une activité (date/heure, durée et salle).
+- **`Seance`** : créneau planifié d'une activité (date/heure, durée et salle).
 - **`Equipement`** : matérial du club (nom, catégorie, état et disponibilité).
 
 ### Associations clés
