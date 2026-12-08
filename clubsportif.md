@@ -34,7 +34,7 @@ entity paiement{
 
 *montant : numeric 
 *date_paiement : date
-*mode_de_paiement : varchar(30specialite)
+*mode_de_paiement : varchar(30)
 *statut : varchar
 }
 
@@ -88,6 +88,21 @@ entity reservation_equipement{
 *date_fin : timestamp
 *statut : varchar
 }
+
+equipement "1" -- "0..*" reservation_equipement : concerne > 
+membre "1" -- "0..*" reservation_equipement : effectue >
+
+seance "1" -- "0..1" inscription_seance : > recoit 
+membre "1" -- "0..1" inscription_seance : > effectue
+
+abonnement "0..*" -- "1" typeAbonnement
+abonnement "1" -- "0..*" paiement : génère >
+
+membre "1" -- "1..*" abonnement  : souscrit >
+
+instructeur "1" -- "0..*" seance : encadre >
+instructeur "0..*" -- "0..*" activite : anime >  
+seance "0..*" -- "1" activite : appartient >
 
 @enduml
 ```
