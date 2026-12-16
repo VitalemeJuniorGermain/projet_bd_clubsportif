@@ -6,7 +6,7 @@ DROP TABLE IF EXISTS equipement;
 
 create schema if not exists clubsportif;
 set
-search_path to clubsportif;
+    search_path to clubsportif;
 
 CREATE TABLE membre
 (
@@ -53,5 +53,44 @@ CREATE TABLE equipement
     categorie           VARCHAR(50)  NOT NULL,
     etat                VARCHAR(30)  NOT NULL,
     quantite_disponible INT          NOT NULL
+);
+
+CREATE TABLE abonnement
+(
+    abonnement_id     INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    date_debut        DATE        NOT NULL,
+    date_fin          DATE        NOT NULL,
+    statut            VARCHAR(30) NOT NULL,
+    membre_id         INT         NOT NULL,
+    typeAbonnement_id INT         NOT NULL,
+    FOREIGN KEY (membre_id) REFERENCES membre (membre_id) ON DELETE RESTRICT,
+    FOREIGN KEY (typeAbonnement_id) REFERENCES typeAbonnement (typeAbonnement_id) ON DELETE RESTRICT,
+    CHECK (date_fin >= date_debut)
+);
+
+CREATE TABLE paiement
+(
+    paiement_id      INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    montant          DECIMAL(10, 2) NOT NULL,
+    date_paiement    DATE           NOT NULL,
+    mode_de_paiement VARCHAR(30)    NOT NULL,
+    statut           VARCHAR(30)    NOT NULL,
+    abonnement_id    INT            NOT NULL,
+    FOREIGN KEY (abonnement_id) REFERENCES abonnement (abonnement_id) ON DELETE RESTRICT,
+    CHECK (montant > 0)
+);
+
+CREATE TABLE seance
+(
+    seance_id      INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    date_seance    DATE NOT NULL,
+    heure_debut    TIME NOT NULL,
+    heure_fin      TIME NOT NULL,
+    capacite_max   INT  NOT NULL CHECK (capacite_max > 0),
+    activite_id    INT  NOT NULL,
+    instructeur_id INT  NOT NULL,
+    FOREIGN KEY (activite_id) REFERENCES activite (activite_id) ON DELETE RESTRICT,
+    FOREIGN KEY (instructeur_id) REFERENCES instructeur (instructeur_id) ON DELETE RESTRICT,
+    CHECK (heure_fin >= heure_debut)
 );
 
