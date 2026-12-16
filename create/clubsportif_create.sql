@@ -1,3 +1,11 @@
+DROP TABLE IF EXISTS reservationEquipement;
+DROP TABLE IF EXISTS inscriptionSeance;
+DROP TABLE IF EXISTS instructeurActivite;
+
+DROP TABLE IF EXISTS paiement;
+DROP TABLE IF EXISTS seance;
+DROP TABLE IF EXISTS abonnement;
+
 DROP TABLE IF EXISTS membre;
 DROP TABLE IF EXISTS typeAbonnement;
 DROP TABLE IF EXISTS instructeur;
@@ -94,3 +102,37 @@ CREATE TABLE seance
     CHECK (heure_fin >= heure_debut)
 );
 
+CREATE TABLE instructeurActivite
+(
+    instructeur_id INT NOT NULL,
+    activite_id    INT NOT NULL,
+    PRIMARY KEY (instructeur_id, activite_id),
+    FOREIGN KEY (instructeur_id) REFERENCES instructeur (instructeur_id) ON DELETE RESTRICT,
+    FOREIGN KEY (activite_id) REFERENCES activite (activite_id) ON DELETE RESTRICT,
+    UNIQUE (instructeur_id, activite_id)
+);
+
+CREATE TABLE inscriptionSeance
+(
+    inscriptionSeance_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    date_inscription     DATE        NOT NULL,
+    statut               VARCHAR(30) NOT NULL,
+    membre_id            INT         NOT NULL,
+    seance_id            INT         NOT NULL,
+    FOREIGN KEY (membre_id) REFERENCES membre (membre_id) ON DELETE RESTRICT,
+    FOREIGN KEY (seance_id) REFERENCES seance (seance_id) ON DELETE RESTRICT
+);
+
+CREATE TABLE reservationEquipement
+(
+    reservationEquipement_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    date_reservation         DATE        NOT NULL,
+    heure_debut              TIME        NOT NULL,
+    heure_fin                TIME        NOT NULL,
+    statut                   VARCHAR(30) NOT NULL,
+    membre_id                INT         NOT NULL,
+    equipement_id            INT         NOT NULL,
+    FOREIGN KEY (membre_id) REFERENCES membre (membre_id) ON DELETE RESTRICT,
+    FOREIGN KEY (equipement_id) REFERENCES equipement (equipement_id) ON DELETE RESTRICT,
+    CHECK (heure_fin >= heure_debut)
+);
