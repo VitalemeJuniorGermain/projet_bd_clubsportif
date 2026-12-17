@@ -16,7 +16,7 @@ TRUNCATE TABLE
     membre
     RESTART IDENTITY CASCADE;
 
--- TABLES INDÉPENDANTES (4 rangées chacune)
+-- TABLES INDÉPENDANTES (5 rangées chacune)
 
 INSERT INTO membre (nom, prenom, courriel, telephone, date_naissance, date_inscription)
 VALUES ('Germain', 'Junior', 'junior.germain@gmail.com', '819-555-0101', '1995-12-12', '2026-01-10'),
@@ -33,14 +33,14 @@ VALUES ('Passe journalière', 15.00, 1, 'Accès aux installations pour une journ
        ('Étudiant mensuel', 34.99, 30, 'Tarif réduit pour étudiants avec preuve valide');
 
 INSERT INTO instructeur(nom, prenom, courriel, telephone, specialite)
-VALUES ('Laurence', 'John', 'jlaurence@gmail.com', 81945602020, 'Entraîneur basket'),
-       ('Kane', 'Moussa', 'm.kane@gmail.com', 8199786432, 'Entraîneur soccer'),
+VALUES ('Laurence', 'John', 'jlaurence@gmail.com', '81945602020', 'Entraîneur basket'),
+       ('Kane', 'Moussa', 'm.kane@gmail.com', '8199786432', 'Entraîneur soccer'),
        ('Turner', 'Patrice', 'patrice.turner@gmail.com', '819-555-0114', 'Préparation physique et agilité'),
-       ('Claude', 'Schneider', 'schneider,claude@gmail.com', '819-123-2243', 'Entraîneur multisports'),
+       ('Claude', 'Schneider', 'schneider.claude@gmail.com', '819-123-2243', 'Entraîneur multisports'),
        ('Lavoie', 'David', 'david.lavoie@email.com', '819-555-0115', 'Entraîneur volleyball');
 
 INSERT INTO activite(nom, description, niveau)
-VALUES ('Basketball', 'Entraînement général de basketball (tirs, dribble et déplacements)', 'Intermédaire'),
+VALUES ('Basketball', 'Entraînement général de basketball (tirs, dribble et déplacements)', 'Intermédiaire'),
        ('Soccer', 'Entraînement général de soccer (passes, contrôle, dribble et finition)', 'Avancé'),
        ('Conditionnement physique', 'Séance axée sur l''endurance, la vitesse et le renforcement', 'Débutant'),
        ('Match amical futsal / basket', 'Jeu dirigé et mise en situation réelle en groupe', 'Intermédiaire'),
@@ -65,7 +65,7 @@ VALUES (1, 2, '2026-01-10', '2026-02-09', 'expiré'),
 
 INSERT INTO paiement(abonnement_id, montant, date_paiement, mode_de_paiement, statut)
 VALUES (1, 49.99, '2026-01-10', 'Carte de crédit', 'payé'),
-       (2, 15.00, '2026-02-05', 'Débit', 'Payé'),
+       (2, 15.00, '2026-02-05', 'Débit', 'payé'),
        (3, 49.99, '2026-03-01', 'Carte de crédit', 'payé'),
        (4, 129.99, '2026-03-04', 'Débit', 'payé'),
        (5, 34.99, '2026-03-06', 'Carte de crédit', 'payé');

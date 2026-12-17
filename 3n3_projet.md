@@ -139,3 +139,5 @@ Assurez-vous de pousser vos derniers changements dans votre dépôt avant l'heur
 - Inventaire des biens communs
 - Messages et notifications
 
+###lien préseantation BD
+https://cegepdrummond-my.sharepoint.com/:v:/g/personal/vitalemejunior_germain_etu_cegepdrummond_ca/IQD9BLEVCtb2SrHSbI9JEWd7AbhwJofrmNPoSjQCFbE2Tmk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=hPx8pr

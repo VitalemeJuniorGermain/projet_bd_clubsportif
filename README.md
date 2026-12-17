@@ -40,8 +40,11 @@ Une base de données bien structurée permet au club de :
   présence.
 - **`ReservationEquipement`** (N-N entre `Membre` et `Equipement`) : Réservation d'un équipement par un membre avec
   plage horaire et statut.
-- **Associations 1-N :**
+-
+- **`InstructeurActivite`** (N-N entre `Instructeur` et `Activite`) : association des instructeurs aux activités
+      qu'ils sont qualifiés pour enseigner.
 
+- **Associations 1-N :**
 - Un `Membre` souscrit à un ou plusieurs `Abonnement`s.
 - Un `TypeAbonnement` définit plusieurs `Abonnement`s.
 - Un `Abonnement` génère un ou plusieurs `Paiement`s.
